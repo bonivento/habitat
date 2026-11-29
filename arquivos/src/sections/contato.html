@@ -1,0 +1,59 @@
+<section class="contato" id="contato" data-fecho aria-labelledby="contato-titulo">
+  <div class="contato__grade">
+    <h2 class="contato__titulo display" id="contato-titulo">
+      <span class="linha"><span class="linha__t">Habla con</span></span>
+      <span class="linha"><span class="linha__t">nosotros</span></span>
+    </h2>
+    <p class="contato__apoio">Cuéntanos qué quieres sacar del papel. Te respondemos en un día hábil como máximo, con las preguntas correctas y sin jerga.</p>
+
+    <form class="form" novalidate aria-labelledby="form-cabeca">
+      <p class="form__cabeca" id="form-cabeca">Cuéntanos tu idea</p>
+      <div class="form__linha form__linha--2">
+        <label class="campo">
+          <span class="campo__rotulo">Nombre</span>
+          <input class="campo__entrada" name="nome" autocomplete="given-name" required>
+          <span class="campo__erro" aria-live="polite"></span>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Apellido</span>
+          <input class="campo__entrada" name="sobrenome" autocomplete="family-name">
+        </label>
+      </div>
+      <div class="form__linha form__linha--2">
+        <label class="campo">
+          <span class="campo__rotulo">Correo</span>
+          <input class="campo__entrada" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <span class="campo__erro" aria-live="polite"></span>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">WhatsApp</span>
+          <input class="campo__entrada" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+00 000 000 0000">
+        </label>
+      </div>
+      <fieldset class="campo campo--servico">
+        <legend class="campo__rotulo">¿Qué necesitas?</legend>
+        <div class="pilulas">
+          <label class="pilula"><input type="radio" name="servico" value="Sitios y sistemas"><span>Sitios y sistemas</span></label>
+          <label class="pilula"><input type="radio" name="servico" value="Apps"><span>Apps para celular</span></label>
+          <label class="pilula"><input type="radio" name="servico" value="Nube e integraciones"><span>Nube e integraciones</span></label>
+          <label class="pilula"><input type="radio" name="servico" value="Diseño de producto"><span>Diseño de producto</span></label>
+          <label class="pilula"><input type="radio" name="servico" value="Aún no lo sé" checked><span>Aún no lo sé</span></label>
+        </div>
+      </fieldset>
+      <label class="campo campo--msg">
+        <span class="campo__rotulo">Mensaje</span>
+        <textarea class="campo__entrada" name="mensagem" rows="4" required></textarea>
+        <span class="campo__erro" aria-live="polite"></span>
+      </label>
+      <div class="form__pe">
+        <p class="form__aviso">Al enviar, aceptas que Nubo use estos datos solo para responderte.</p>
+        <button class="botao form__enviar" type="submit">Enviar</button>
+      </div>
+      <div class="form__ok" role="status" hidden>
+        <p class="form__ok-titulo display">¡Gracias!</p>
+        <p class="form__ok-texto">Tu idea llegó. Te respondemos en un día hábil como máximo al correo que dejaste.</p>
+        <button class="form__denovo" type="button">Enviar otra</button>
+      </div>
+    </form>
+  </div>
+</section>

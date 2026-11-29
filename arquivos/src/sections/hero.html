@@ -1,0 +1,47 @@
+<section class="hero" id="topo" aria-label="Nubo, desarrollo de software">
+  <div class="hero__palco">
+    <!-- el cielo con el avión de papel, recortado por el globo de pensamiento (motion/hero.js dibuja el clip-path en cada cuadro) -->
+    <div class="hero__midia" aria-hidden="true">
+      <!-- data-foco: dónde está el avión en el cuadro (x, y en fracción); en el hero se posa en el centro de la nube -->
+      <div class="hero__filme" data-foco="0.31 0.44">
+        <img class="hero__still" src="./img/aviao.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+        <video class="hero__video" muted playsinline loop preload="none" poster="./img/aviao.webp">
+          <source data-src="./video/aviao.mp4" type="video/mp4">
+          <source data-src="./video/aviao.webm" type="video/webm">
+        </video>
+      </div>
+      <div class="hero__veu"></div>
+    </div>
+    <!-- la caja donde se posa la nube en el hero (la mide el JS; no se ve) -->
+    <div class="hero__nuvem" aria-hidden="true"></div>
+
+    <div class="hero__texto">
+      <span class="selo" aria-hidden="true"><span class="selo__t">¡Ey!</span></span>
+      <h1 class="hero__titulo display" data-justifica>
+        <span class="linha"><span class="linha__t">Hacemos</span></span>
+        <span class="linha"><span class="linha__t">tu</span></span>
+        <span class="linha"><span class="linha__t">software</span></span>
+      </h1>
+      <p class="hero__sub">
+        <span class="linha"><span class="linha__t">Sitios, sistemas y apps</span></span>
+        <span class="linha"><span class="linha__t">a la medida, del boceto</span></span>
+        <span class="linha hero__sub-degrau"><span class="linha__t">al producto en línea</span></span>
+      </p>
+    </div>
+
+    <!-- con la película en pantalla completa, la frase sube acostada en perspectiva y desaparece arriba -->
+    <div class="hero__crawl">
+      <h2 class="crawl display" data-justifica>
+        <span class="linha"><span class="linha__t">Nada se</span></span>
+        <span class="linha"><span class="linha__t">queda en</span></span>
+        <span class="linha"><span class="linha__t">el papel</span></span>
+      </h2>
+    </div>
+
+    <p class="hero__frase">
+      <span class="linha"><span class="linha__t">Diseño, código y nube en un solo equipo,</span></span>
+      <span class="linha"><span class="linha__t">que habla contigo en cada etapa y no</span></span>
+      <span class="linha"><span class="linha__t">descansa hasta ver el producto funcionando.</span></span>
+    </p>
+  </div>
+</section>

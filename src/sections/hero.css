@@ -1,0 +1,156 @@
+/* Hero: el título a la izquierda y el globo de pensamiento a la derecha, con el cielo y el avión de papel dentro. Con el scroll, el globo crece hasta
+   cubrir la pantalla, la frase sube acostada sobre la película y la sección de color sube por encima. El escenario queda fijo (sticky) por la
+   altura de la sección: crecer (~0.85 pantalla) + frase (~1) + la sección de color subiendo con el párrafo (1 pantalla). */
+.hero {
+  position: relative;
+  height: 400svh;
+  /* el largo del título y el tamaño de la frase salen de estas medidas (motion/justifica.js ajusta cada línea) */
+  --tw: calc(452 * var(--u));
+}
+.hero__palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+/* la película: pantalla completa, recortada por la nube; el JS solo desliza la película de lado (no escala) */
+.hero__midia { position: absolute; inset: 0; z-index: 0; }
+.hero__filme { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
+.hero__still, .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* el zoom lento de la foto solo cuando no hay video (con video, la foto es el póster y coincide con el 1.er cuadro) */
+.hero__filme.sem-video .hero__still { animation: hero-respira 22s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+/* el video queda siempre encima, mostrando el póster (la misma foto, que es el 1.er cuadro) hasta reproducirse, y avanza a partir de él:
+   no hay cambio. Entrar con fundido sobre la foto fija hacía que el cielo, ya en movimiento, diera un salto. Sin video, desaparece. */
+.hero__filme.sem-video .hero__video { visibility: hidden; }
+@keyframes hero-respira { from { transform: scale(1.02); } to { transform: scale(1.09) translateX(-1.5%); } }
+.hero__veu { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgb(12 34 92 / 0.34), rgb(12 34 92 / 0.58)); }
+
+/* la caja de la nube en el hero (el contorno sin las bolitas), con la proporción de la nube: 1235 × 990 */
+.hero__nuvem {
+  position: absolute;
+  right: calc(44 * var(--u));
+  top: calc(92 * var(--u));
+  width: calc(836 * var(--u));
+  aspect-ratio: 1235 / 990;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero__texto {
+  position: absolute;
+  z-index: 2;
+  left: var(--m);
+  top: calc(178 * var(--u));
+  width: var(--tw);
+}
+.hero__titulo { color: var(--titulo-cor); line-height: 0.7; }
+/* espacios iguales y cortos entre las líneas (a la Lilita le sobra más arriba de las mayúsculas que abajo), medidos en la tinta.
+   translate y no margen: los márgenes negativos de las máscaras se funden y se tragan el ajuste */
+.hero__titulo .linha:nth-child(2) { translate: 0 -0.034em; }
+.hero__titulo .linha:nth-child(3) { translate: 0 -0.045em; }
+/* tamaños de partida (los del texto de la demo); justifica.js los recalcula con la fuente cargada */
+.hero__titulo .linha:nth-child(1) { --fs: calc(var(--tw) * 0.2235); }
+.hero__titulo .linha:nth-child(2) { --fs: calc(var(--tw) * 0.5066); }
+.hero__titulo .linha:nth-child(3) { --fs: calc(var(--tw) * 0.1727); }
+
+.selo {
+  position: absolute;
+  z-index: 1;
+  left: calc(-44 * var(--u));
+  top: calc(-112 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(128 * var(--u));
+  height: calc(128 * var(--u));
+  border-radius: 50%;
+  background: var(--selo-fundo);
+}
+.selo__t {
+  display: block;
+  rotate: -16deg;
+  color: var(--selo-cor);
+  font-family: var(--titulo);
+  font-weight: var(--titulo-peso);
+  font-stretch: var(--titulo-largura);
+  font-variation-settings: 'opsz' 96;
+  font-size: calc(56 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  translate: calc(2 * var(--u)) calc(-2 * var(--u));
+}
+
+.hero__sub {
+  margin-top: calc(30 * var(--u));
+  color: var(--apoio);
+  font-weight: 600;
+  font-stretch: 75%;
+  font-variation-settings: 'opsz' 28;
+  font-size: calc(31 * var(--u));
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+.hero__sub-degrau { padding-left: calc(84 * var(--u)); }
+
+/* la frase en perspectiva (el JS pone el rotateX y la subida) */
+.hero__crawl {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  perspective: calc(980 * var(--u));
+  perspective-origin: 50% 18%;
+  pointer-events: none;
+  --cw: calc(940 * var(--u));
+}
+.crawl {
+  position: absolute;
+  left: calc(50% - var(--cw) / 2);
+  top: calc(50% - 330 * var(--u));
+  width: var(--cw);
+  color: var(--sobre-filme);
+  text-align: center;
+  transform-origin: 50% 100%;
+  visibility: hidden;
+}
+.crawl .linha:nth-child(1) { --fs: calc(var(--cw) * 0.334); }
+.crawl .linha:nth-child(2) { --fs: calc(var(--cw) * 0.2234); }
+.crawl .linha:nth-child(3) { --fs: calc(var(--cw) * 0.2793); }
+
+.hero__frase {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - 300 * var(--u));
+  top: calc(312 * var(--u));
+  width: calc(600 * var(--u));
+  color: var(--sobre-filme);
+  text-align: center;
+  font-weight: 600;
+  font-stretch: 75%;
+  font-variation-settings: 'opsz' 32;
+  font-size: calc(33 * var(--u));
+  line-height: 1.08;
+  visibility: hidden;
+}
+
+/* antes del JS (apertura): solo el crema; motion/abertura.js pone cada pieza en el estado inicial y la muestra */
+.abertura:not(.abertura-viva) .hero__texto,
+.abertura:not(.abertura-viva) .hero__midia,
+.abertura:not(.abertura-viva) .nav { visibility: hidden; }
+
+@media (max-width: 760px) {
+  .hero { --tw: calc(252 * var(--u)); height: 400svh; }
+  /* la nav tiene altura fija en px y el --u se encoge con la pantalla baja: en el iPhone con las barras (375 × 553), 96u ponía el
+     título pegado a la nav y el sello (26u arriba del título) escondido detrás de ella */
+  .hero__texto { top: max(calc(96 * var(--u)), calc(78px + 26 * var(--u))); left: var(--m); }
+  .hero__nuvem { right: calc(18 * var(--u)); top: auto; bottom: calc(22 * var(--u)); width: calc(304 * var(--u)); }
+  .selo { width: calc(82 * var(--u)); height: calc(82 * var(--u)); left: auto; right: calc(-78 * var(--u)); top: calc(-26 * var(--u)); }
+  .selo__t { font-size: calc(36 * var(--u)); }
+  .hero__sub { font-size: calc(19 * var(--u)); margin-top: calc(14 * var(--u)); }
+  .hero__sub-degrau { padding-left: calc(48 * var(--u)); }
+  .hero__crawl { --cw: calc(350 * var(--u)); perspective: calc(700 * var(--u)); }
+  .crawl { top: calc(50% - 200 * var(--u)); }
+  .hero__frase { left: calc(50% - 170 * var(--u)); width: calc(340 * var(--u)); top: calc(250 * var(--u)); font-size: calc(22 * var(--u)); line-height: 1.12; }
+  .hero__frase .linha { white-space: normal; }
+}

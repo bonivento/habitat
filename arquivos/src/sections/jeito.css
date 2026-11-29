@@ -1,0 +1,149 @@
+/* Nuestro estilo: el título entra en el crema y, pegada al scroll, la franja se mueve de lado: la frase de apertura y cuatro paneles
+   de pantalla completa, cada uno con un color de la marca, una frase en escalera y una forma (cápsula, la nube recortada con el
+   equipo, círculo, cápsula). motion/jeito.js fija la sección y lleva el scroll vertical hacia el lado. */
+.jeito { position: relative; z-index: 1; background: var(--fundo); }
+.jeito__palco { position: relative; height: 100svh; overflow: clip; }
+.jeito__trilho { position: absolute; top: 0; left: 0; display: flex; height: 100%; will-change: transform; }
+
+.jeito__abre { flex: none; width: 100vw; height: 100%; display: grid; place-items: center; }
+.jeito__titulo { width: calc(720 * var(--u)); color: var(--titulo-cor); }
+.jeito__titulo .linha:nth-child(1) { --fs: calc(720 * var(--u) * 0.42); }
+.jeito__titulo .linha:nth-child(2) { --fs: calc(720 * var(--u) * 0.44); }
+.jeito__titulo .linha:nth-child(2) { translate: 0 -0.03em; }
+
+.jeito__entrada { flex: none; width: 72vw; height: 100%; display: grid; place-items: center; }
+.jeito__frase {
+  color: var(--apoio);
+  font-family: var(--titulo);
+  font-weight: var(--titulo-peso);
+  font-size: calc(46 * var(--u));
+  line-height: 1.02;
+  text-align: center;
+}
+
+.painel {
+  --p-fundo: var(--fundo);
+  --p-texto: var(--titulo-cor);
+  --p-forma: var(--claro);
+  position: relative;
+  flex: none;
+  width: 100vw;
+  height: 100%;
+  overflow: clip;
+  background: var(--p-fundo);
+}
+.painel--1 { --p-fundo: var(--selo-fundo); --p-texto: var(--titulo-cor); --p-forma: var(--claro); }
+.painel--2 { --p-fundo: var(--cta); --p-texto: var(--claro); }
+.painel--3 { --p-fundo: var(--c4-fundo); --p-texto: var(--titulo-cor); --p-forma: var(--claro); }
+.painel--4 { --p-fundo: var(--fundo); --p-texto: var(--cta); --p-forma: var(--selo-fundo); }
+
+/* la frase en escalera: cada par de líneas un escalón más hacia adentro */
+.painel__texto {
+  position: absolute;
+  z-index: 2;
+  left: calc(118 * var(--u));
+  top: calc(50% - 150 * var(--u));
+  color: var(--p-texto);
+  font-size: calc(72 * var(--u));
+  line-height: 0.8;
+}
+.painel__par { display: block; }
+.painel__par + .painel__par { margin-left: calc(96 * var(--u)); margin-top: calc(14 * var(--u)); }
+.painel--2 .painel__par + .painel__par { margin-left: calc(var(--degrau-n, 1) * 96 * var(--u)); }
+.painel--2 .painel__par:nth-child(3) { --degrau-n: 2; }
+
+/* cápsula: la persona dentro, recortada por la forma; baja más allá del pie del panel (el recorte es del panel) */
+.painel__capsula {
+  position: absolute;
+  right: calc(96 * var(--u));
+  top: calc(84 * var(--u));
+  bottom: calc(-220 * var(--u));
+  width: calc(470 * var(--u));
+  border-radius: 999px;
+  background: var(--p-forma);
+  overflow: hidden;
+}
+.painel__foto {
+  position: absolute;
+  left: 50%;
+  bottom: calc(220 * var(--u) - 40 * var(--u));
+  width: 118%;
+  max-width: none;
+  translate: -50% 0;
+}
+.painel--4 .painel__capsula { top: calc(96 * var(--u)); bottom: calc(96 * var(--u)); width: calc(430 * var(--u)); right: calc(110 * var(--u)); }
+.painel--4 .painel__foto { bottom: calc(-60 * var(--u)); width: 122%; }
+
+/* la nube de la marca, recortando la foto del equipo (las bolitas apuntan a la frase) */
+.painel__nuvem {
+  position: absolute;
+  z-index: 1;
+  right: calc(70 * var(--u));
+  top: calc(50% - 330 * var(--u));
+  width: calc(700 * var(--u));
+  height: auto;
+  overflow: visible;
+}
+
+/* círculo grande detrás y la persona recortada al frente (la cabeza sobrepasa el borde del círculo) */
+.painel__circulo {
+  position: absolute;
+  right: calc(-150 * var(--u));
+  top: calc(50% - 300 * var(--u));
+  width: calc(940 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--p-forma);
+}
+.painel__recorte {
+  position: absolute;
+  z-index: 1;
+  right: calc(120 * var(--u));
+  bottom: 0;
+  height: calc(820 * var(--u));
+  width: auto;
+  max-width: none;
+}
+
+@media (max-width: 760px) {
+  .jeito__titulo { width: calc(330 * var(--u)); }
+  .jeito__titulo .linha:nth-child(1), .jeito__titulo .linha:nth-child(2) { --fs: calc(330 * var(--u) * 0.43); }
+  .jeito__entrada { width: 100vw; padding: 0 var(--m); }
+  .jeito__frase { font-size: calc(30 * var(--u)); }
+  .jeito__frase .linha { white-space: normal; }
+  .painel__texto { left: var(--m); top: calc(104 * var(--u)); font-size: calc(46 * var(--u)); }
+  .painel__par + .painel__par { margin-left: calc(44 * var(--u)); margin-top: calc(8 * var(--u)); }
+  .painel--2 .painel__par + .painel__par { margin-left: calc(var(--degrau-n, 1) * 44 * var(--u)); }
+  .painel__capsula { right: calc(30 * var(--u)); left: calc(30 * var(--u)); width: auto; top: calc(330 * var(--u)); bottom: calc(-200 * var(--u)); }
+  .painel__foto { width: 100%; bottom: calc(200 * var(--u) - 30 * var(--u)); }
+  .painel--4 .painel__capsula { top: calc(320 * var(--u)); bottom: calc(40 * var(--u)); left: calc(40 * var(--u)); right: calc(40 * var(--u)); width: auto; }
+  .painel--4 .painel__foto { width: 112%; bottom: calc(-40 * var(--u)); }
+  .painel__nuvem { right: calc(-20 * var(--u)); top: auto; bottom: calc(40 * var(--u)); width: calc(400 * var(--u)); }
+  .painel__circulo { right: calc(-120 * var(--u)); top: auto; bottom: calc(-160 * var(--u)); width: calc(560 * var(--u)); }
+  .painel__recorte { right: 50%; translate: 50% 0; height: calc(480 * var(--u)); }
+}
+/* en el panel del equipo las bolitas son del color de la frase: el pensamiento sale de ella */
+.painel__bolinhas { fill: var(--p-texto); }
+
+/* el avioncito: el mismo avión de papel del globo de arriba, volando junto con la franja (motion/jeito.js). Vuela en una línea
+   pegada al pie de la pantalla, debajo de las frases y a la izquierda de las fotos: ahí solo pasan ropa y fondos, nunca caras ni letras.
+   Arriba, la cabeza del chico del panel 3 pasaría por debajo de él; pegada al centro, la línea caería en su cara en una
+   pantalla alta, y en el celular de pantalla baja (iPhone con las barras) en el hueco entre la frase y la foto no cabe el avión y
+   toca el título. Queda fuera de la pantalla hasta que la franja se mueve */
+.jeito__aviao {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: calc(100% - 150 * var(--u));
+  width: calc(200 * var(--u));
+  height: auto;
+  margin-top: calc(-45 * var(--u));
+  max-width: none;
+  pointer-events: none;
+  transform: translate3d(-130%, 0, 0);
+  will-change: transform;
+  filter: drop-shadow(0 calc(16 * var(--u)) calc(12 * var(--u)) rgb(16 26 74 / 0.16));
+}
+@media (max-width: 760px) {
+  .jeito__aviao { top: calc(100% - 52 * var(--u)); width: calc(86 * var(--u)); margin-top: calc(-19.5 * var(--u)); }
+}

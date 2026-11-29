@@ -1,0 +1,58 @@
+/* Habitat Technology: los colores, la fuente y las unidades. Cambiar la marca empieza aquí. */
+:root {
+  /* paleta "habitat" (azul y verde del logo), por función: cambiar el color de la marca es tocar solo aquí */
+  --fundo: #f3f6fb; /* fondo de la página y del hero */
+  --claro: #ffffff; /* píldora de la nav, menú, card clara */
+  --titulo-cor: #0b4fe6; /* título del hero, logo */
+  --apoio: #00936f; /* subtítulo del hero, enlaces del menú */
+  --escuro: #0b1840; /* bordes, escalón de la nav, texto */
+  --escuro-2: #050c26;
+  --selo-fundo: #5cf0be;
+  --selo-cor: #0b4fe6;
+  --cta: #00c896;
+  --cta-sombra: #007a5c;
+  --cta-texto: #0b1840; /* texto sobre --cta (botones, flechas, etiqueta del cursor) */
+  --hover-claro: #5cf0be;
+  --sobre-filme: #ffffff; /* texto encima del cielo */
+  --secao: #0b4fe6; /* fondo de Servicios */
+  --secao-titulo: #5cf0be;
+  --secao-texto: #f3f6fb;
+  --c1-fundo: #ffffff; --c1-titulo: #00936f; --c1-texto: #0b1840;
+  --c2-fundo: #5cf0be; --c2-titulo: #0b4fe6; --c2-texto: #0b1840;
+  --c3-fundo: #0b1840; --c3-titulo: #5cf0be; --c3-texto: #ffffff;
+  --c4-fundo: #cfe0ff; --c4-titulo: #0b4fe6; --c4-texto: #0b1840;
+
+  --pagina: var(--fundo);
+  --tinta: var(--escuro);
+
+  /* Bricolage Grotesque variable: peso, ancho (font-stretch 75–100%) y tamaño óptico (opsz 12–96) */
+  --fonte: 'Bricolage Grotesque Variable', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
+  /* letra de los títulos: gruesa y redonda (Lilita One, OFL) */
+  --titulo: 'Lilita One', 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --titulo-peso: 400;
+  --titulo-largura: 100%;
+  --titulo-lh: 0.76;
+  --titulo-esp: 0;
+
+  /* curvas de la marca (iguales a las de motion/ease.js) */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* unidad de escena: el hero y las escenas fijas se diseñaron en 1440 × 900 y caben en la pantalla por los dos lados */
+  --u: min(100vw / 1440, 100svh / 900);
+  /* unidad de sección (docs/escala.md): 1 px de diseño es 1 px real a partir de 1280 y solo se encoge por debajo */
+  --su: min(1px, 100vw / 1280);
+  --m: calc(96 * var(--u)); /* margen lateral de las escenas */
+
+  /* sombra sólida de las piezas "calcomanía" (nav, botones, cards): un escalón oscuro debajo, sin desenfoque */
+  --degrau: calc(4 * var(--su));
+}
+
+@media (max-width: 760px) {
+  :root {
+    --u: min(100vw / 390, 100svh / 760);
+    --su: min(1px, 100vw / 390);
+    --m: calc(20 * var(--u));
+    --degrau: 3px;
+  }
+}

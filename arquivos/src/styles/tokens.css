@@ -1,0 +1,57 @@
+/* Nubo: los colores, la fuente y las unidades. Cambiar la marca empieza aquí. */
+:root {
+  /* paleta "cobalto", por función: cambiar el color de la marca es tocar solo aquí */
+  --fundo: #faf3e3; /* fondo de la página y del hero */
+  --claro: #fffaf0; /* píldora de la nav, menú, card clara */
+  --titulo-cor: #2340e0; /* título del hero, logo */
+  --apoio: #ff5a26; /* subtítulo del hero, enlaces del menú */
+  --escuro: #101a4a; /* bordes, escalón de la nav, texto */
+  --escuro-2: #070d2e;
+  --selo-fundo: #ffd23d;
+  --selo-cor: #2340e0;
+  --cta: #ff5a26;
+  --cta-sombra: #c43a12;
+  --hover-claro: #ffd23d;
+  --sobre-filme: #fffaf1; /* texto encima del cielo */
+  --secao: #2340e0; /* fondo de Servicios */
+  --secao-titulo: #ffd23d;
+  --secao-texto: #faf3e3;
+  --c1-fundo: #fffaf0; --c1-titulo: #ff5a26; --c1-texto: #101a4a;
+  --c2-fundo: #ffd23d; --c2-titulo: #2340e0; --c2-texto: #101a4a;
+  --c3-fundo: #ff5a26; --c3-titulo: #fffaf0; --c3-texto: #101a4a;
+  --c4-fundo: #ffc4dd; --c4-titulo: #2340e0; --c4-texto: #101a4a;
+
+  --pagina: var(--fundo);
+  --tinta: var(--escuro);
+
+  /* Bricolage Grotesque variable: peso, ancho (font-stretch 75–100%) y tamaño óptico (opsz 12–96) */
+  --fonte: 'Bricolage Grotesque Variable', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
+  /* letra de los títulos: gruesa y redonda (Lilita One, OFL) */
+  --titulo: 'Lilita One', 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --titulo-peso: 400;
+  --titulo-largura: 100%;
+  --titulo-lh: 0.76;
+  --titulo-esp: 0;
+
+  /* curvas de la marca (iguales a las de motion/ease.js) */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* unidad de escena: el hero y las escenas fijas se diseñaron en 1440 × 900 y caben en la pantalla por los dos lados */
+  --u: min(100vw / 1440, 100svh / 900);
+  /* unidad de sección (docs/escala.md): 1 px de diseño es 1 px real a partir de 1280 y solo se encoge por debajo */
+  --su: min(1px, 100vw / 1280);
+  --m: calc(96 * var(--u)); /* margen lateral de las escenas */
+
+  /* sombra sólida de las piezas "calcomanía" (nav, botones, cards): un escalón oscuro debajo, sin desenfoque */
+  --degrau: calc(4 * var(--su));
+}
+
+@media (max-width: 760px) {
+  :root {
+    --u: min(100vw / 390, 100svh / 760);
+    --su: min(1px, 100vw / 390);
+    --m: calc(20 * var(--u));
+    --degrau: 3px;
+  }
+}

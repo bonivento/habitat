@@ -1,0 +1,14 @@
+/* Hoja única del sitio, enlazada en el <head> de index.html, que retiene la primera pintura hasta que llega (importada por el
+   JS, en el dev de Vite solo entraba después de los módulos y la página aparecía cruda por un instante). */
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource/lilita-one/latin.css';
+@import '@fontsource/lilita-one/latin-ext.css';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/nav.css';
+@import '../sections/hero.css';
+@import '../sections/servicos.css';
+@import '../sections/jeito.css';
+@import '../sections/estudio.css';
+@import '../sections/contato.css';
+@import '../sections/rodape.css';

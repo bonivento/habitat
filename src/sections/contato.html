@@ -1,0 +1,63 @@
+<section class="contato" id="contato" data-fecho aria-labelledby="contato-titulo">
+  <div class="contato__grade">
+    <h2 class="contato__titulo display" id="contato-titulo">
+      <span class="linha"><span class="linha__t">Habla con</span></span>
+      <span class="linha"><span class="linha__t">nosotros</span></span>
+    </h2>
+    <p class="contato__apoio">Cuéntanos qué problema quieres resolver. Te respondemos con las preguntas correctas y sin jerga.</p>
+    <p class="contato__directo">
+      <a href="mailto:info@habitat-tech.co">info@habitat-tech.co</a>
+      <a href="https://wa.me/573045229194" target="_blank" rel="noopener">WhatsApp 304 522 9194</a>
+    </p>
+
+    <form class="form" novalidate aria-labelledby="form-cabeca">
+      <p class="form__cabeca" id="form-cabeca">Cuéntanos tu idea</p>
+      <div class="form__linha form__linha--2">
+        <label class="campo">
+          <span class="campo__rotulo">Nombre</span>
+          <input class="campo__entrada" name="nome" autocomplete="given-name" required>
+          <span class="campo__erro" aria-live="polite"></span>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Apellido</span>
+          <input class="campo__entrada" name="sobrenome" autocomplete="family-name">
+        </label>
+      </div>
+      <div class="form__linha form__linha--2">
+        <label class="campo">
+          <span class="campo__rotulo">Correo</span>
+          <input class="campo__entrada" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <span class="campo__erro" aria-live="polite"></span>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">WhatsApp</span>
+          <input class="campo__entrada" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+57 300 000 0000">
+        </label>
+      </div>
+      <fieldset class="campo campo--servico">
+        <legend class="campo__rotulo">¿Qué necesitas?</legend>
+        <div class="pilulas">
+          <label class="pilula"><input type="radio" name="servico" value="Software a la medida"><span>Software a la medida</span></label>
+          <label class="pilula"><input type="radio" name="servico" value="Hardware y electrónica"><span>Hardware y electrónica</span></label>
+          <label class="pilula"><input type="radio" name="servico" value="Nube e IA"><span>Nube e IA</span></label>
+          <label class="pilula"><input type="radio" name="servico" value="Modelado 3D"><span>Modelado 3D</span></label>
+          <label class="pilula"><input type="radio" name="servico" value="Aún no lo sé" checked><span>Aún no lo sé</span></label>
+        </div>
+      </fieldset>
+      <label class="campo campo--msg">
+        <span class="campo__rotulo">Mensaje</span>
+        <textarea class="campo__entrada" name="mensagem" rows="4" required></textarea>
+        <span class="campo__erro" aria-live="polite"></span>
+      </label>
+      <div class="form__pe">
+        <p class="form__aviso">Al enviar se abre WhatsApp con tu mensaje listo. Habitat Technology usa estos datos solo para responderte.</p>
+        <button class="botao form__enviar" type="submit">Enviar</button>
+      </div>
+      <div class="form__ok" role="status" hidden>
+        <p class="form__ok-titulo display">¡Gracias!</p>
+        <p class="form__ok-texto">Abrimos WhatsApp con tu mensaje listo: solo dale enviar. También puedes escribirnos a info@habitat-tech.co.</p>
+        <button class="form__denovo" type="button">Enviar otra</button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nubo · desarrollo de software</title>
+  <meta name="description" content="Sitios, sistemas y apps a la medida, hechos por un equipo que habla contigo en cada etapa y no descansa hasta ver el producto funcionando.">
+  <meta name="theme-color" content="#faf3e3">
+  <!-- vista previa del enlace cuando alguien lo comparte (WhatsApp, redes): al publicar, agrega og:image y og:url con la
+       dirección completa del sitio (una imagen de 1200 × 630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="Nubo">
+  <meta property="og:title" content="Nubo · desarrollo de software">
+  <meta property="og:description" content="Sitios, sistemas y apps a la medida, hechos por un equipo que habla contigo en cada etapa y no descansa hasta ver el producto funcionando.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- primera pintura: nunca la página cruda. La apertura se activa aquí, antes de cualquier archivo; hasta que el JS
+       monte el estado inicial, la pantalla es solo el crema (el título espera oculto). Si el JS no carga en 4 s, la
+       página aparece lista. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var pronto = /[?&]pronto\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1;
+      if (!pronto) {
+        r.classList.add('abertura');
+        setTimeout(function () { if (!window.__nubo) r.classList.remove('abertura'); }, 4000);
+      }
+    })();
+  </script>
+  <style>
+    html { background: #faf3e3; }
+    body { margin: 0; }
+    /* nada tiene transición hasta que la página se asiente (si no, las piezas con transición nacen visibles y desaparecen en el 1.er cuadro) */
+    html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
+    .abertura:not(.abertura-viva) .hero__texto, .abertura:not(.abertura-viva) .hero__midia, .abertura:not(.abertura-viva) .nav { visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="preload" as="image" href="./img/aviao.webp" fetchpriority="high">
+</head>
+<body>
+  <!-- @secao nav -->
+  <main>
+    <!-- @secao hero -->
+    <!-- @secao servicos -->
+    <!-- @secao jeito -->
+    <!-- @secao estudio -->
+    <!-- @secao contato -->
+  </main>
+  <!-- @secao rodape -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
